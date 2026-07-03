@@ -1,18 +1,3 @@
-// function getData(elem) {
-//   const rect = elem.getBoundingClientRect();
-//   const elemData = {
-//     width: rect.width,
-//     height: rect.height,
-//     tagName: elem.tagName,
-//     className: elem.className,
-//     id: elem.id,
-//     parent: elem.parentElement?.tagName
-//   };
-
-//   console.log(elemData);
-//   return elemData;
-// }
-
 let lastHoveredElem = document.body;
 
 document.body.addEventListener("mousemove", (e) => {
@@ -20,7 +5,8 @@ document.body.addEventListener("mousemove", (e) => {
   if (lastHoveredElem !== target) {
     lastHoveredElem = target;
     const elementData = new ElementData(lastHoveredElem);
-    console.log(elementData);
+    const overlay = new Overlay();
+    overlay.generateOverlay();
   }
 });
 
@@ -32,5 +18,22 @@ class ElementData {
     this.className = elem.className;
     this.tagName = elem.tagName;
     this.parentTag = elem.parentElement?.tagName ?? null;
+  }
+}
+class Overlay {
+  constructor() {}
+  generateOverlay() {
+    const overlay = document.createElement("div");
+    overlay.className = "overlay";
+    overlay.id = "overlay";
+    Object.assign(overlay.style, {
+      backgroundColor: "rgba(0,0,0,0.2)",
+      width: `${window.innerWidth}px`,
+      height:  `${window.innerHeight}px`,
+      position: 'absolute',
+      top: '0%',
+      left: '0%'
+    });
+    document.body.appendChild(overlay);
   }
 }
